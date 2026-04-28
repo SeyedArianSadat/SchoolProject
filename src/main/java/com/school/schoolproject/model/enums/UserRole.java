@@ -6,7 +6,8 @@ import lombok.Getter;
 public enum UserRole {
     ADMIN("ادمین"),
     MANAGER("مدیر"),
-    STUDENT("دانش اموز");
+    STUDENT("دانش اموز"),
+    Teacher("معلم");
 
     private final String title;
 

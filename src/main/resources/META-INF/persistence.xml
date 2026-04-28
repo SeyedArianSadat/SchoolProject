@@ -3,7 +3,40 @@
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
              version="3.0">
-    <persistence-unit name="default">
+    <persistence-unit name="school" transaction-type="JTA">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
+        <jta-data-source>jdbc/JtaDataSource</jta-data-source>
+        <non-jta-data-source>jdbc/NonJtaDataSource</non-jta-data-source>
+
+        <class>com.school.schoolproject.model.entity.User</class>
+        <class>com.school.schoolproject.model.entity.Role</class>
+        <class>com.school.schoolproject.model.entity.Base</class>
+        <class>com.school.schoolproject.model.entity.Student</class>
+        <class>com.school.schoolproject.model.entity.Classroom</class>
+        <class>com.school.schoolproject.model.entity.Grade</class>
+        <class>com.school.schoolproject.model.entity.Course</class>
+        <class>com.school.schoolproject.model.entity.Teacher</class>
+        <class>com.school.schoolproject.model.entity.Payment</class>
+        <class>com.school.schoolproject.model.entity.Attendance</class>
+
+
+        <properties>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.OracleDialect"/>
+
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.connection.useUnicode" value="true"/>
+            <property name="hibernate.connection.characterEncoding" value="UTF-8"/>
+            <property name="hibernate.connection.charSet" value="UTF-8"/>
+
+
+            <property name="hibernate.show_sql" value="true"/>
+
+            <!-- connection pool -->
+            <property name="hibernate.c3p0.min_size" value="5"/>
+            <property name="hibernate.c3p0.max_size" value="20"/>
+            <property name="hibernate.c3p0.acquire_increment" value="5"/>
+            <property name="hibernate.c3p0.timeout" value="1800"/>
+        </properties>
     </persistence-unit>
 </persistence>

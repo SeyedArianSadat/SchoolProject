@@ -1,14 +1,14 @@
 package com.school.schoolproject.model.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Pattern;
 import lombok.*;
 
 @Entity(name = "gradeEntity")
 @Table(name = "grades")
 @NamedQueries({
         @NamedQuery(name = "Grade.findAll", query = "select g from gradeEntity g"),
-        @NamedQuery(name = "Grade.findByName", query = "select g from gradeEntity g where g.gradeName= :gradeName")
+        @NamedQuery(name = "Grade.findByName", query = "select g from gradeEntity g where g.gradeName= :gradeName"),
+        @NamedQuery(name="Grade.findByGradeId",query = "select g from gradeEntity g where g.gradeId= :gradeId")
 })
 
 @Getter
@@ -19,11 +19,12 @@ import lombok.*;
 public class Grade extends Base {
     public static final String FIND_ALL = "Grade.findAll";
     public static final String FIND_BY_NAME = "Grade.findByName";
+    public static final String FIND_BY_ID = "Grade.findById";
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long gradeId;
 
-    @Pattern(regexp = "", message = "Invalid Name")
+
     @Column(name = "grade_name", nullable = false)
     private String gradeName;
 

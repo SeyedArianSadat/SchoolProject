@@ -14,7 +14,8 @@ import java.util.Set;
 @NamedQueries({
         @NamedQuery(name = "Student.findAll", query = "SELECT s FROM studentEntity s"),
         @NamedQuery(name = "Student.findByNationalCode", query = "select s from studentEntity s where s.nationalCode = :nationalCode"),
-        @NamedQuery(name = "Student.findByName", query = "select s from studentEntity s where s.name= :name")
+        @NamedQuery(name = "Student.findByName", query = "select s from studentEntity s where s.name= :name"),
+        @NamedQuery(name="student.findById",query = "select s from studentEntity s where s.id= :id")
 })
 
 @Getter
@@ -24,8 +25,9 @@ import java.util.Set;
 @AllArgsConstructor
 public class Student extends Base {
     public static final String FIND_BY_NATIONAL_CODE = "Student.findByNationalCode";
-    public static final String FIND_All = "Student.findAll";
+    public static final String FIND_ALL = "Student.findAll";
     public static final String FIND_BY_NAME = "Student.findByName";
+    public static final String FIND_BY_ID = "Student.findById";
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;

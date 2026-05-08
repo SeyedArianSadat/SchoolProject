@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
         @NamedQuery(name = "Payment.findAll", query = "select p from paymentEntity p"),
         @NamedQuery(name = "Payment.findById", query = "select p from paymentEntity p where p.id= :paymentId"),
         @NamedQuery(name = "Payment.findByReceiptNumber", query = "select p from paymentEntity p where p.receiptNumber= :receiptNumber"),
-        @NamedQuery(name = "Payment.findByStatus", query = "select p from paymentEntity p where p.isConfirmed= true")
 
 
 })
@@ -24,10 +23,9 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Payment extends Base {
-    private static final String FIND_ALL = "Payment.findAll";
-    private static final String FIND_BY_ID = "Payment.findById";
-    private static final String FIND_BY_RECEIPTNUMBER = "Payment.findByReceiptNumber";
-    private static final String FIND_BY_STATUS = "Payment.findByStatus";
+    public static final String FIND_ALL = "Payment.findAll";
+    public static final String FIND_BY_ID = "Payment.findById";
+    public static final String FIND_BY_RECEIPT_NUMBER = "Payment.findByReceiptNumber";
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

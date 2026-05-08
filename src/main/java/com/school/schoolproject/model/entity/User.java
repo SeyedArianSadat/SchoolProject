@@ -16,7 +16,8 @@ import java.util.Set;
         @NamedQuery(name = "User.findAll", query = "SELECT u FROM userEntity u"),
         @NamedQuery(name = "User.findByUsername", query = "SELECT u FROM userEntity u WHERE u.username = :username"),
         @NamedQuery(name = "User.findActiveUsers", query = "SELECT u FROM userEntity u WHERE u.active = true"),
-        @NamedQuery(name = "User.findByNationalCode", query = "SELECT u FROM userEntity u WHERE u.nationalCode = :nationalCode")
+        @NamedQuery(name = "User.findByNationalCode", query = "SELECT u FROM userEntity u WHERE u.nationalCode = :nationalCode"),
+        @NamedQuery(name = "User.findById",query = "select u from userEntity u where u.id = :id")
 })
 @Entity(name = "userEntity")
 @Table(name = "users")
@@ -26,6 +27,7 @@ public class User extends Base {
     public static final String FIND_ALL = "User.findAll";
     public static final String FIND_BY_NATIONAL_CODE = "User.findByNationalCode";
     public static final String FIND_ACTIVE_USERS = "User.findActiveUsers";
+    public static final String FIND_BY_ID = "User.findById";
 
 
     @Id
